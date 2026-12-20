@@ -1,0 +1,18 @@
+{
+  "name": "traybake-generator",
+  "version": "1.0.0",
+  "description": "Endless nostalgia recipe posts, from a block of cream cheese to a casserole the whole church won't stop talking about.",
+  "license": "MIT",
+  "private": true,
+  "bin": {
+    "traybake": "bin/traybake.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node bin/traybake.js --check",
+    "generate": "node bin/traybake.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

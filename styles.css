@@ -1,0 +1,94 @@
+:root {
+  color-scheme: light dark;
+  --bg: #e3a823;
+  --ink: #2b1a07;
+  --card: #ffffff;
+  --cardink: #1c1e21;
+  --muted: #65676b;
+  --line: #e4e6eb;
+  --acc: #5d6b1f;
+  --btn: #2b1a07;
+  --btnink: #ffffff;
+  --avink: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #2a1d06;
+    --ink: #f6ead2;
+    --card: #1d1a14;
+    --cardink: #ece6da;
+    --muted: #a9a294;
+    --line: #3a352b;
+    --acc: #b9c95a;
+    --btn: #f6ead2;
+    --btnink: #2b1a07;
+    --avink: #2b1a07;
+  }
+}
+
+* { box-sizing: border-box; min-width: 0; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 "Nunito Sans", system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+header, main, footer { max-width: 640px; margin: 0 auto; }
+header { padding: 32px 16px 8px; }
+main { padding: 16px; }
+footer { padding: 8px 16px 40px; font-size: 14px; }
+
+h1 { font: 400 clamp(34px, 7vw, 50px)/1.05 Shrikhand, Georgia, serif; margin: 0; }
+header p { margin: 8px 0 0; font-size: 17px; }
+
+article {
+  background: var(--card);
+  color: var(--cardink);
+  border-radius: 14px;
+  padding: 18px 18px 10px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.18);
+}
+
+.who { display: flex; gap: 10px; align-items: center; }
+.av {
+  width: 44px; height: 44px; flex: none;
+  border-radius: 50%;
+  background: var(--acc); color: var(--avink);
+  display: grid; place-items: center;
+  font-weight: 800;
+}
+.who b { display: block; line-height: 1.2; }
+.who span { font-size: 13px; color: var(--muted); }
+
+#q { font-size: clamp(18px, 3.6vw, 21px); line-height: 1.45; margin: 14px 0 10px; overflow-wrap: break-word; }
+#bait { margin: 0 0 10px; font-weight: 700; }
+#spon { margin: 0 0 10px; font-size: 14px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 8px; }
+#spon:empty { display: none; }
+
+.stats {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px;
+  font-size: 14px; color: var(--muted);
+  border-top: 1px solid var(--line); padding-top: 8px;
+}
+
+.ctl { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+button {
+  font: 800 16px "Nunito Sans", system-ui, sans-serif;
+  min-height: 48px; padding: 0 20px;
+  border-radius: 999px; border: 2px solid var(--btn);
+  background: transparent; color: var(--ink);
+  cursor: pointer;
+}
+button:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+button:disabled { opacity: 0.4; cursor: default; }
+#go { background: var(--btn); color: var(--btnink); flex: 1 1 220px; }
+#msg { min-height: 1.5em; margin: 8px 0 0; font-size: 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
